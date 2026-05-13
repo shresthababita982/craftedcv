@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CraftedCV — Professional CV Writing for the UAE Job Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1B2E4B;
+    --navy-dark: #111E30;
+    --blue: #2E75B6;
+    --blue-light: #4A90D4;
+    --gray-bg: #F4F6FA;
+    --gray-line: #E2E8F0;
+    --text: #1B2E4B;
+    --text-muted: #5A6A80;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Sora', sans-serif;
+    line-height: 1.25;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-line);
+    z-index: 100;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--navy);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--blue); }
+
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: #1ebe5c; }
+
+  .nav-cta svg { width: 18px; height: 18px; fill: white; flex-shrink: 0; }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 80px 5% 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    border: 60px solid rgba(46,117,182,0.15);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: 10%;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 40px solid rgba(46,117,182,0.1);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 680px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(46,117,182,0.25);
+    color: #7AB8E8;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 20px;
+    letter-spacing: -0.03em;
+  }
+
+  .hero h1 span { color: #7AB8E8; }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 520px;
+    margin-bottom: 36px;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-whatsapp:hover { background: #1ebe5c; transform: translateY(-1px); }
+
+  .btn-whatsapp svg { width: 22px; height: 22px; fill: white; flex-shrink: 0; }
+
+  .hero-note {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap;
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .stat-label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* SAMPLES */
+  .section {
+    padding: 80px 5%;
+  }
+
+  .section-alt { background: var(--gray-bg); }
+
+  .section-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 48px;
+  }
+
+  .samples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .sample-card {
+    border: 1px solid var(--gray-line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--white);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .sample-card:hover {
+    box-shadow: 0 8px 32px rgba(27,46,75,0.12);
+    transform: translateY(-3px);
+  }
+
+  .sample-preview {
+    height: 200px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cv-mock {
+    width: 130px;
+    height: 170px;
+    background: white;
+    border-radius: 4px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .cv-sidebar {
+    width: 38%;
+    background: var(--navy-dark);
+    padding: 8px 6px;
+  }
+
+  .cv-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    margin: 0 auto 6px;
+  }
+
+  .cv-line {
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    margin-bottom: 4px;
+  }
+
+  .cv-line.short { width: 60%; }
+  .cv-line.med { width: 80%; }
+  .cv-line.full { width: 100%; }
+
+  .cv-dot-line {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 4px;
+  }
+
+  .cv-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    flex-shrink: 0;
+  }
+
+  .cv-main {
+    flex: 1;
+    padding: 8px 6px;
+  }
+
+  .cv-name {
+    height: 6px;
+    background: var(--navy);
+    border-radius: 2px;
+    margin-bottom: 3px;
+    width: 90%;
+  }
+
+  .cv-title-bar {
+    height: 3px;
+    background: var(--blue);
+    border-radius: 1px;
+    margin-bottom: 8px;
+    width: 70%;
+  }
+
+  .cv-section-head {
+    height: 4px;
+    background: var(--blue);
+    border-radius: 1px;
+    margin-bottom: 4px;
+    width: 50%;
+  }
+
+  .cv-text-line {
+    height: 3px;
+    background: #E5E7EB;
+    border-radius: 1px;
+    margin-bottom: 3px;
+  }
+
+  .cv-text-line.w90 { width: 90%; }
+  .cv-text-line.w70 { width: 70%; }
+  .cv-text-line.w80 { width: 80%; }
+  .cv-text-line.w60 { width: 60%; }
+
+  .sample-info {
+    padding: 16px 20px;
+  }
+
+  .sample-role {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .sample-desc {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+  }
+
+  /* PRICING */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+  }
+
+  .price-card {
+    border: 1.5px solid var(--gray-line);
+    border-radius: 14px;
+    padding: 28px 24px;
+    background: var(--white);
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+
+  .price-card:hover { box-shadow: 0 6px 24px rgba(27,46,75,0.1); }
+
+  .price-card.featured {
+    border-color: var(--blue);
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .price-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--blue);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .price-tier {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+
+  .price-card.featured .price-tier { color: #7AB8E8; }
+
+  .price-amount {
+    font-family: 'Sora', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .price-card.featured .price-amount { color: var(--white); }
+
+  .price-currency {
+    font-size: 1rem;
+    font-weight: 500;
+    vertical-align: super;
+    margin-right: 2px;
+  }
+
+  .price-who {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .price-card.featured .price-who { color: rgba(255,255,255,0.6); }
+
+  .price-divider {
+    height: 1px;
+    background: var(--gray-line);
+    margin-bottom: 20px;
+  }
+
+  .price-card.featured .price-divider { background: rgba(255,255,255,0.15); }
+
+  .price-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .price-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .price-card.featured .price-features li { color: rgba(255,255,255,0.85); }
+
+  .price-features li::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #DBEAFE;
+    flex-shrink: 0;
+    margin-top: 2px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%232E75B6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3 8l3 3 7-7'/%3E%3C/svg%3E");
+    background-size: 10px;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .price-card.featured .price-features li::before {
+    background-color: rgba(255,255,255,0.15);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3 8l3 3 7-7'/%3E%3C/svg%3E");
+  }
+
+  /* PROCESS */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+    max-width: 800px;
+  }
+
+  .process-step {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .step-num {
+    width: 48px;
+    height: 48px;
+    background: var(--blue);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .step-title {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .step-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  /* WHY */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .why-card {
+    background: var(--white);
+    border: 1px solid var(--gray-line);
+    border-radius: 12px;
+    padding: 24px 20px;
+  }
+
+  .why-icon {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+  }
+
+  .why-title {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .why-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* CTA BOTTOM */
+  .cta-section {
+    background: var(--navy);
+    padding: 80px 5%;
+    text-align: center;
+    color: var(--white);
+  }
+
+  .cta-section h2 {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .cta-section p {
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 36px;
+    font-size: 1.05rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-dark);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 24px 5%;
+    font-size: 0.83rem;
+  }
+
+  footer span { color: rgba(255,255,255,0.7); }
+
+  @media (max-width: 600px) {
+    .hero-stats { gap: 24px; }
+    nav { padding: 0 4%; }
+    .section { padding: 60px 4%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Crafted<span>CV</span></a>
+  <a href="https://wa.me/YOUR_NUMBER" class="nav-cta" target="_blank">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp Us
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">UAE Job Market Ready</div>
+    <h1>Your CV Should<br><span>Open Doors</span>, Not Close Them</h1>
+    <p>Professional CV writing for job seekers in the UAE. ATS-friendly, recruiter-tested, delivered in 24 hours. Starting at AED 50.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/YOUR_NUMBER" class="btn-whatsapp" target="_blank">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Get Your CV Now
+      </a>
+      <span class="hero-note">Reply within 1 hour • Fast & secure</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">24h</div>
+        <div class="stat-label">Delivery time</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">AED 50</div>
+        <div class="stat-label">Starting price</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Satisfaction guaranteed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLES -->
+<section class="section">
+  <div class="section-tag">Our Work</div>
+  <h2 class="section-title">Built for Dubai's Job Market</h2>
+  <p class="section-sub">Clean, ATS-friendly CVs across all industries. Each one crafted to get past recruitment software and impress hiring managers.</p>
+  <div class="samples-grid">
+    <div class="sample-card">
+      <div class="sample-preview">
+        <div class="cv-mock">
+          <div class="cv-sidebar">
+            <div class="cv-avatar"></div>
+            <div class="cv-line short"></div>
+            <div class="cv-line med"></div>
+            <div style="height:10px"></div>
+            <div class="cv-line full"></div>
+            <div class="cv-dot-line"><div class="cv-dot"></div><div class="cv-line short" style="height:3px;flex:1;margin:0"></div></div>
+            <div class="cv-dot-line"><div class="cv-dot"></div><div class="cv-line med" style="height:3px;flex:1;margin:0"></div></div>
+          </div>
+          <div class="cv-main">
+            <div class="cv-name"></div>
+            <div class="cv-title-bar"></div>
+            <div class="cv-section-head"></div>
+            <div class="cv-text-line w90"></div>
+            <div class="cv-text-line w70"></div>
+            <div class="cv-text-line w80"></div>
+            <div style="height:6px"></div>
+            <div class="cv-section-head"></div>
+            <div class="cv-text-line w90"></div>
+            <div class="cv-text-line w60"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sample-info">
+        <div class="sample-role">HSE Officer — Engineering</div>
+        <div class="sample-desc">NEBOSH certified professional, 4+ years cross-country experience</div>
+      </div>
+    </div>
+    <div class="sample-card">
+      <div class="sample-preview">
+        <div class="cv-mock">
+          <div class="cv-sidebar">
+            <div class="cv-avatar"></div>
+            <div class="cv-line short"></div>
+            <div class="cv-line med"></div>
+            <div style="height:10px"></div>
+            <div class="cv-line full"></div>
+            <div class="cv-dot-line"><div class="cv-dot"></div><div class="cv-line short" style="height:3px;flex:1;margin:0"></div></div>
+            <div class="cv-dot-line"><div class="cv-dot"></div><div class="cv-line med" style="height:3px;flex:1;margin:0"></div></div>
+          </div>
+          <div class="cv-main">
+            <div class="cv-name"></div>
+            <div class="cv-title-bar"></div>
+            <div class="cv-section-head"></div>
+            <div class="cv-text-line w90"></div>
+            <div class="cv-text-line w70"></div>
+            <div class="cv-text-line w80"></div>
+            <div style="height:6px"></div>
+            <div class="cv-section-head"></div>
+            <div class="cv-text-line w90"></div>
+            <div class="cv-text-line w60"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sample-info">
+        <div class="sample-role">Finance & Accounts Professional</div>
+        <div class="sample-desc">UAE VAT certified, B.Com graduate with 5+ years experience</div>
+      </div>
+    </div>
+    <div class="sample-card">
+      <div class="sample-preview">
+        <div class="cv-mock">
+          <div class="cv-sidebar">
+            <div class="cv-avatar"></div>
+            <div class="cv-line short"></div>
+            <div class="cv-line med"></div>
+            <div style="height:10px"></div>
+            <div class="cv-line full"></div>
+            <div class="cv-dot-line"><div class="cv-dot"></div><div class="cv-line short" style="height:3px;flex:1;margin:0"></div></div>
+            <div class="cv-dot-line"><div class="cv-dot"></div><div class="cv-line med" style="height:3px;flex:1;margin:0"></div></div>
+          </div>
+          <div class="cv-main">
+            <div class="cv-name"></div>
+            <div class="cv-title-bar"></div>
+            <div class="cv-section-head"></div>
+            <div class="cv-text-line w90"></div>
+            <div class="cv-text-line w70"></div>
+            <div class="cv-text-line w80"></div>
+            <div style="height:6px"></div>
+            <div class="cv-section-head"></div>
+            <div class="cv-text-line w90"></div>
+            <div class="cv-text-line w60"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sample-info">
+        <div class="sample-role">Admin & Front Desk Professional</div>
+        <div class="sample-desc">20+ years experience across NGOs and corporate organizations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section section-alt">
+  <div class="section-tag">Pricing</div>
+  <h2 class="section-title">Simple, Fair Pricing</h2>
+  <p class="section-sub">No hidden fees. Pay after you're satisfied with the final CV.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">Basic</div>
+      <div class="price-amount"><span class="price-currency">AED</span>50</div>
+      <div class="price-who">1–2 jobs, simple background</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Professional layout & formatting</li>
+        <li>ATS-optimized structure</li>
+        <li>Clean, modern design</li>
+        <li>PDF delivery</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">Most Popular</div>
+      <div class="price-tier">Professional</div>
+      <div class="price-amount"><span class="price-currency">AED</span>100</div>
+      <div class="price-who">Engineers, 3+ jobs, career gaps</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Everything in Basic</li>
+        <li>Career story rewriting</li>
+        <li>Bullet point optimization</li>
+        <li>Skills & keywords tailored</li>
+        <li>2 revisions included</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Premium</div>
+      <div class="price-amount"><span class="price-currency">AED</span>150</div>
+      <div class="price-who">Managers, senior roles, Europass</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Everything in Professional</li>
+        <li>Europass format available</li>
+        <li>LinkedIn summary included</li>
+        <li>Cover letter (optional)</li>
+        <li>Unlimited revisions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section">
+  <div class="section-tag">How It Works</div>
+  <h2 class="section-title">Done in 3 Simple Steps</h2>
+  <p class="section-sub">Send your information and get a professional CV delivered to your WhatsApp.</p>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Send Your Details</div>
+        <div class="step-desc">WhatsApp us your current CV, job info, and target role. No existing CV? No problem — just send what you have.</div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">We Craft Your CV</div>
+        <div class="step-desc">We write, design, and optimize your CV for the UAE job market. Delivered within 24 hours.</div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Review & Download</div>
+        <div class="step-desc">Review your CV, request any changes, and receive your final PDF. Quick, simple, done.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section-alt">
+  <div class="section-tag">Why Choose Us</div>
+  <h2 class="section-title">What Makes Us Different</h2>
+  <p class="section-sub">We understand what UAE employers and recruitment software are looking for.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <div class="why-title">ATS-Friendly Format</div>
+      <div class="why-desc">Your CV is structured to pass automated screening software used by most UAE companies.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">✍️</div>
+      <div class="why-title">Professional Writing</div>
+      <div class="why-desc">Not just formatting — we rewrite your bullet points to highlight real impact and results.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <div class="why-title">24-Hour Delivery</div>
+      <div class="why-desc">Fast turnaround. Most CVs delivered same day. You won't miss an application deadline.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌍</div>
+      <div class="why-title">All Nationalities Welcome</div>
+      <div class="why-desc">We write CVs for professionals from all backgrounds — Nepali, Pakistani, Indian, Arab, and more.</div>
+    </div>
+  </div>
+</section>
+
+<!--
+REVIEWS SECTION — uncomment when you have real testimonials
+Replace name, role, and review text with actual client responses.
+
+<section class="section">
+  <div class="section-tag">Testimonials</div>
+  <h2 class="section-title">What Our Clients Say</h2>
+  <p class="section-sub">Real feedback from professionals we've helped land jobs in the UAE.</p>
+  <div class="samples-grid">
+
+    <div class="sample-card" style="padding: 28px 24px;">
+      <div style="display:flex; gap:4px; margin-bottom:14px;">
+        <span style="color:#F59E0B; font-size:1rem;">★★★★★</span>
+      </div>
+      <p style="font-size:0.95rem; color:#5A6A80; line-height:1.7; margin-bottom:20px; font-style:italic;">
+        "REPLACE WITH CLIENT REVIEW — e.g. Very professional work. Got interview calls within a week of sending my new CV."
+      </p>
+      <div style="display:flex; align-items:center; gap:12px; border-top:1px solid #E2E8F0; padding-top:16px;">
+        <div style="width:40px; height:40px; border-radius:50%; background:#1B2E4B; display:flex; align-items:center; justify-content:center; font-family:'Sora',sans-serif; font-weight:700; font-size:0.85rem; color:white; flex-shrink:0;">MZ</div>
+        <div>
+          <div style="font-weight:600; font-size:0.9rem; color:#1B2E4B;">Muzzamil Islam</div>
+          <div style="font-size:0.8rem; color:#5A6A80;">HSE Officer — Saudi Arabia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-card" style="padding: 28px 24px;">
+      <div style="display:flex; gap:4px; margin-bottom:14px;">
+        <span style="color:#F59E0B; font-size:1rem;">★★★★★</span>
+      </div>
+      <p style="font-size:0.95rem; color:#5A6A80; line-height:1.7; margin-bottom:20px; font-style:italic;">
+        "REPLACE WITH CLIENT REVIEW — e.g. My CV looks so much better now. Very happy with the result and the fast delivery."
+      </p>
+      <div style="display:flex; align-items:center; gap:12px; border-top:1px solid #E2E8F0; padding-top:16px;">
+        <div style="width:40px; height:40px; border-radius:50%; background:#1B2E4B; display:flex; align-items:center; justify-content:center; font-family:'Sora',sans-serif; font-weight:700; font-size:0.85rem; color:white; flex-shrink:0;">BS</div>
+        <div>
+          <div style="font-weight:600; font-size:0.9rem; color:#1B2E4B;">Babita Shrestha</div>
+          <div style="font-size:0.8rem; color:#5A6A80;">Accountant — Dubai</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-card" style="padding: 28px 24px;">
+      <div style="display:flex; gap:4px; margin-bottom:14px;">
+        <span style="color:#F59E0B; font-size:1rem;">★★★★★</span>
+      </div>
+      <p style="font-size:0.95rem; color:#5A6A80; line-height:1.7; margin-bottom:20px; font-style:italic;">
+        "REPLACE WITH CLIENT REVIEW"
+      </p>
+      <div style="display:flex; align-items:center; gap:12px; border-top:1px solid #E2E8F0; padding-top:16px;">
+        <div style="width:40px; height:40px; border-radius:50%; background:#1B2E4B; display:flex; align-items:center; justify-content:center; font-family:'Sora',sans-serif; font-weight:700; font-size:0.85rem; color:white; flex-shrink:0;">AT</div>
+        <div>
+          <div style="font-weight:600; font-size:0.9rem; color:#1B2E4B;">Ambreen Tufail</div>
+          <div style="font-size:0.8rem; color:#5A6A80;">Admin Professional — Dubai</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+-->
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to Land Your Next Job?</h2>
+  <p>Message us on WhatsApp and get started today.</p>
+  <a href="https://wa.me/YOUR_NUMBER" class="btn-whatsapp" target="_blank" style="display:inline-flex;">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Start on WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>CraftedCV</span> · Built for the UAE job market · Crafted by Nepalis, trusted across the Gulf</p>
+</footer>
+
+</body>
+</html>
